@@ -24,5 +24,13 @@ SPOOLMAN_AUTOMATIC_BACKUP=$(bashio::config 'auto_backup')
 export SPOOLMAN_AUTOMATIC_BACKUP
 SPOOLMAN_LEGACY_CLIENT=$(bashio::config 'legacy_client')
 export SPOOLMAN_LEGACY_CLIENT
+if bashio::config.has_value 'cors_origin' ;then
+    SPOOLMAN_CORS_ORIGIN=$(bashio::config 'cors_origin | join(",")')
+    export SPOOLMAN_CORS_ORIGIN
+fi
+if bashio::config.has_value 'allowed_hosts' ;then
+    SPOOLMAN_ALLOWED_HOSTS=$(bashio::config 'allowed_hosts | join(",")')
+    export SPOOLMAN_ALLOWED_HOSTS
+fi
 
 /var/spoolman/scripts/start.sh
